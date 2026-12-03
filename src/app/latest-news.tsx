@@ -27,7 +27,7 @@ const articles: NewsArticle[] = [{
   ],
 }, {
   id: "off-the-clock-lomar-2026-10-28",
-  title: "Off the Clock at Lomar Machine & Tool",
+  title: "Inside Lomar Machine & Tool",
   date: "2026-10-28",
   dateLabel: "October 28, 2026",
   body: <>
@@ -40,7 +40,7 @@ const articles: NewsArticle[] = [{
   ],
 }, {
   id: "experience-jackson-2026-10-19",
-  title: "Experience Jackson features our work at Jackson Crossing",
+  title: "Jackson Crossing Gets the Spotlight",
   date: "2026-10-19",
   dateLabel: "October 19, 2026",
   body: <>
@@ -55,7 +55,7 @@ const articles: NewsArticle[] = [{
   media: [{ kind: "image", src: "/experience%20jackson%20photo.jpg", alt: "Kay Pickett and Jane Flores at the Jackson Crossing carousel" }],
 }, {
   id: "wake-up-jackson-2026-10-08",
-  title: "Talking Jackson Crossing and Cascades Humane Society at Wake Up Jackson",
+  title: "Whimsy Takes the Mic at Wake Up Jackson",
   date: "2026-10-08",
   dateLabel: "October 8, 2026",
   body: <>
@@ -141,6 +141,7 @@ export function LatestNews({ items = articles }: { items?: NewsArticle[] }) {
   return <section className={`${styles.section} shell`} aria-labelledby="latest-news-heading">
     <header className={styles.header}>
       <h2 id="latest-news-heading">The Latest from Whimsy</h2>
+      <span className={styles.titleSeparator} aria-hidden="true">–</span>
       <h3 className={styles.articleTitle}>{article.title}</h3>
       <time dateTime={article.date} aria-label={article.dateLabel}>
         <span className={styles.fullDate}>{article.dateLabel}</span>
