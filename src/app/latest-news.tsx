@@ -5,11 +5,30 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import styles from "./latest-news.module.css";
 
-type NewsMedia = { src: string; alt: string; kind: "image" | "video"; poster?: string };
+type NewsMedia = { src: string; alt: string; kind: "image" | "video"; poster?: string; fit?: "contain" };
 export type NewsArticle = { id: string; date: string; dateLabel: string; body: ReactNode; media: [NewsMedia, ...NewsMedia[]] };
 
 // Keep articles newest first. Add media in its intended playback order.
 const articles: NewsArticle[] = [{
+  id: "impact-awards-2026",
+  date: "2026-12-03",
+  dateLabel: "December 3, 2026",
+  body: <>
+    <p><strong>Kay Pickett named Young Professional of the Year</strong></p>
+    <p>We&apos;re proud to share that Jackson Magazine named Whimsy&apos;s Kay Pickett Young Professional of the Year at the 2026 Impact Awards. Michigan Works! Southeast championed the award, and Kay also received a State of Michigan Special Tribute at the ceremony.</p>
+    <p>Through Whimsy and her work at Jackson Crossing Mall, Kay has helped local businesses get in front of new customers and brought families together for events like the Jackson County Student Art Show. Congratulations, Kay, and congratulations to all of this year&apos;s honorees!</p>
+    <p><a href="https://www.flipsnack.com/EEDAA966AED/december-2026" target="_blank" rel="noopener noreferrer">Read the December issue of Jackson Magazine</a> · <a href="https://www.jacksonmagazine.com/awards/impact-awards/" target="_blank" rel="noopener noreferrer">About the Impact Awards</a></p>
+  </>,
+  media: [
+    { kind: "image", src: "/impact-awards-2026/kay-and-guests.webp", alt: "Kay Pickett with guests holding her award and State of Michigan tribute", fit: "contain" },
+    { kind: "image", src: "/impact-awards-2026/kay-with-award.webp", alt: "Kay Pickett with her Young Professional of the Year award and State of Michigan tribute", fit: "contain" },
+    { kind: "image", src: "/impact-awards-2026/award-recipients.webp", alt: "2026 Impact Awards recipients in front of the Jackson Magazine backdrop", fit: "contain" },
+    { kind: "image", src: "/impact-awards-2026/state-tribute.webp", alt: "Kay Pickett and a guest holding the award and State of Michigan tribute", fit: "contain" },
+    { kind: "image", src: "/impact-awards-2026/jackson-magazine-feature.webp", alt: "Jackson Magazine feature naming Kay Pickett Young Professional of the Year", fit: "contain" },
+    { kind: "image", src: "/impact-awards-2026/finalists-program.webp", alt: "Printed program listing the 2026 Impact Awards finalists", fit: "contain" },
+    { kind: "video", src: "/impact-awards-2026/ceremony.mp4", alt: "Video of Kay Pickett's recognition at the 2026 Impact Awards", poster: "/impact-awards-2026/ceremony-poster.webp", fit: "contain" },
+  ],
+}, {
   id: "off-the-clock-lomar-2026-10-28",
   date: "2026-10-28",
   dateLabel: "October 28, 2026",
@@ -93,10 +112,10 @@ function ArticleMedia({ media, paused, onManualChange }: { media: NewsArticle["m
           className={`${styles.slide} ${outgoing ? styles.outgoing : ""} ${entering ? ready.has(index) ? styles.entering : styles.waiting : ""}`}
           onAnimationEnd={() => { if (active) setPreviousIndex(null); }}>
           {item.kind === "video"
-            ? (active || outgoing) && <video src={item.src} poster={item.poster} aria-label={item.alt} autoPlay={active} muted playsInline controls={active} preload="auto"
+            ? (active || outgoing) && <video src={item.src} poster={item.poster} style={{ objectFit: item.fit }} aria-label={item.alt} autoPlay={active} muted playsInline controls={active} preload="auto"
                 ref={element => { if (element && !active) element.pause(); }}
                 onLoadedData={() => setReady(values => new Set(values).add(slideIndex))} onEnded={active ? advanceVideo : undefined} />
-            : <Image src={item.src} alt={item.alt} fill loading="eager" sizes="(max-width: 760px) calc(100vw - 56px), 50vw"
+            : <Image src={item.src} alt={item.alt} fill style={{ objectFit: item.fit }} loading="eager" sizes="(max-width: 760px) calc(100vw - 56px), 50vw"
                 onLoad={() => setReady(values => new Set(values).add(slideIndex))} />}
         </div>;
       })}
