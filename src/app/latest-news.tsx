@@ -23,7 +23,7 @@ const articles: NewsArticle[] = [{
     { kind: "image", src: "/impact-awards-2026/kay-and-guests.webp", alt: "Kay Pickett with guests holding her award and State of Michigan tribute", fit: "contain" },
     { kind: "image", src: "/impact-awards-2026/award-recipients.webp", alt: "2026 Impact Awards recipients in front of the Jackson Magazine backdrop", fit: "contain" },
     { kind: "image", src: "/impact-awards-2026/jackson-magazine-feature.webp", alt: "Kay Pickett with her dog in Jackson Magazine’s Young Professional of the Year feature", crop: "award-feature" },
-    { kind: "video", src: "/impact-awards-2026/ceremony.mp4", alt: "Video of Kay Pickett's recognition at the 2026 Impact Awards", poster: "/impact-awards-2026/ceremony-poster.webp", fit: "contain" },
+    { kind: "video", src: "/impact-awards-2026/ceremony.mp4?v=2", alt: "Video of Kay Pickett's recognition at the 2026 Impact Awards", poster: "/impact-awards-2026/ceremony-poster.webp", fit: "contain" },
   ],
 }, {
   id: "off-the-clock-lomar-2026-10-28",
