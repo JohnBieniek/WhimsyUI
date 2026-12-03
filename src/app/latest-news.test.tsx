@@ -13,8 +13,8 @@ vi.mock("next/image", () => ({
 vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
 
 const photos: NewsArticle["media"] = [1, 2, 3].map(number => ({ kind: "image", src: `/photo-${number}.jpg`, alt: `Photo ${number}` })) as NewsArticle["media"];
-const article: NewsArticle = { id: "new", date: "2026-10-08", dateLabel: "October 8, 2026", body: <p>New article</p>, media: photos };
-const older: NewsArticle = { ...article, id: "older", date: "2026-10-07", dateLabel: "October 7, 2026", body: <p>Older article</p> };
+const article: NewsArticle = { id: "new", title: "New article title", date: "2026-10-08", dateLabel: "October 8, 2026", body: <p>New article</p>, media: photos };
+const older: NewsArticle = { ...article, id: "older", title: "Older article title", date: "2026-10-07", dateLabel: "October 7, 2026", body: <p>Older article</p> };
 const finishSlide = () => document.querySelectorAll('[aria-label="Article photos and video"] [aria-hidden="false"]').forEach(element => { fireEvent.animationEnd(element); fireEvent(element, new Event("webkitAnimationEnd", { bubbles: true })); });
 const tick = (milliseconds: number) => { act(() => vi.advanceTimersByTime(milliseconds)); finishSlide(); };
 const renderNews = (element: React.ReactElement) => { const result = render(element); result.container.querySelectorAll("img").forEach(image => fireEvent.load(image)); return result; };
@@ -87,6 +87,7 @@ describe("Latest news", () => {
     expect(screen.getByRole("button", { name: "More recent article" })).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: "Previous article" }));
     expect(screen.getByText("Older article")).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Older article title" })).toBeVisible();
     expect(screen.getByLabelText("October 7, 2026")).toHaveAttribute("datetime", "2026-10-07");
     expect(screen.getByRole("button", { name: "Previous article" })).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: "More recent article" }));
