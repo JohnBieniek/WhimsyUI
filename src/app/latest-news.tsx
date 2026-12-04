@@ -20,8 +20,11 @@ const articles: NewsArticle[] = [{
     <p><a href="https://www.flipsnack.com/EEDAA966AED/december-2026" target="_blank" rel="noopener noreferrer">Read the December issue of Jackson Magazine</a> · <a href="https://www.jacksonmagazine.com/awards/impact-awards/" target="_blank" rel="noopener noreferrer">About the Impact Awards</a></p>
   </>,
   media: [
-    { kind: "image", src: "/impact-awards-2026/kay-and-guests.webp", alt: "Kay Pickett with guests holding her award and State of Michigan tribute", fit: "contain" },
+    { kind: "image", src: "/impact-awards-2026/kay-jackson-magazine-backdrop.webp", alt: "Kay Pickett holding her Impact Award and State of Michigan tribute in front of the Jackson Magazine backdrop", fit: "contain" },
     { kind: "video", src: "/impact-awards-2026/ceremony.mp4?v=2", alt: "Video of Kay Pickett's recognition at the 2026 Impact Awards", poster: "/impact-awards-2026/ceremony-poster.webp", fit: "contain" },
+    { kind: "image", src: "/impact-awards-2026/kay-impact-awards-group.webp", alt: "Kay Pickett with a group at the Impact Awards in front of the Jackson Magazine backdrop", fit: "contain" },
+    { kind: "image", src: "/impact-awards-2026/kay-impact-awards-podium.webp", alt: "Kay Pickett speaking at the podium during the Impact Awards ceremony", fit: "contain" },
+    { kind: "image", src: "/impact-awards-2026/kay-and-guests.webp", alt: "Kay Pickett with guests holding her award and State of Michigan tribute", fit: "contain" },
     { kind: "image", src: "/impact-awards-2026/award-recipients.webp", alt: "2026 Impact Awards recipients in front of the Jackson Magazine backdrop", fit: "contain" },
     { kind: "image", src: "/impact-awards-2026/jackson-magazine-feature.webp", alt: "Kay Pickett with her dog in Jackson Magazine’s Young Professional of the Year feature", crop: "award-feature" },
   ],
