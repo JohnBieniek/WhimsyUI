@@ -24,7 +24,7 @@
 .promoCategory + .promoCategory { margin-top: 40px; border-top: 1px solid var(--fetch-line); }
 .promoHeader { display: flex; align-items: baseline; gap: 32px; margin-bottom: 24px; }
 .page .promoHeader h3 { flex: 0 0 140px; margin: 0; }
-.promoHeader p { margin: 0; max-width: 700px; }
+.promoHeader p { flex: 1; min-width: 0; margin: 0; }
 .promoGrid { display: flex; flex-wrap: wrap; gap: 28px 24px; align-items: start; }
 .promoPhoto { flex: var(--photo-ratio) 1 var(--photo-width); margin: 0; }
 .promoPhoto img { display: block; width: 100%; height: auto; border-radius: 10px; }
@@ -41,6 +41,7 @@
 .place { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 36px; align-items: center; padding: 36px; border-radius: 14px; background: var(--fetch-cream); margin-bottom: 36px; }
 .place > div > p:last-child { margin-bottom: 0; }
 .sectionHeader { max-width: 850px; margin: 0 auto 32px; text-align: center; }
+.latest > .sectionHeader { max-width: none; }
 .sectionHeader > p:last-child { margin-bottom: 0; }
 .event { padding-block: 12px 28px; }
 .eventGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }

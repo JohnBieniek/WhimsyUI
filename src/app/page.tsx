@@ -2,7 +2,7 @@ import Image from "next/image";
 import { HomeLogo } from "./home-logo";
 import { getImageAlt } from "./image-alt";
 import Link from "next/link";
-import { ArrowRightLeft, CalendarDays, ClipboardList, Crown, Images, Megaphone, Monitor, Palette, PawPrint, Wrench } from "lucide-react";
+import { ArrowRightLeft, CalendarDays, ClipboardList, Crown, Images, Megaphone, Monitor, Palette, UtensilsCrossed, Wrench } from "lucide-react";
 import squareCollage from "../../collage/square collage.png";
 import squareCollageMobile from "../../collage/square collage mobile.png";
 import { Partners } from "./site-chrome";
@@ -11,7 +11,7 @@ import { CreatorCredit } from "./creator-credit";
 const highlights = [
   { image: "/work/miss-crossroads/community-carousel.jpg", title: "Miss Crossroads & Teen", copy: "Recruitment ads and community photography sharing the opportunities behind the crown.", slug: "miss-crossroads", Icon: Crown },
   { image: "/work/1385435016944112.jpg", title: "Student Art Show", copy: "A countywide celebration of student creativity from more than 25 local schools.", slug: "student-art-show", Icon: Palette },
-  { image: "/work/archive/cascades-kitten-hero.jpg", title: "Cascades Humane Society", copy: "Advertising, promotion, and photography celebrating a new community location.", slug: "cascades-ribbon-cutting", Icon: PawPrint },
+  { image: "/work/fetch/cheese-platter.webp", title: "Fetch Market & Deli", copy: "Consulting, food photography, and market promotions for a neighborhood gathering place.", slug: "fetch-market-launch", Icon: UtensilsCrossed },
   { image: "/work/lakeland%20cabaret/site.png", title: "Lakeland Cabaret", copy: "A new brand and website for memorable performances.", slug: "lakeland-cabaret", Icon: Monitor },
 ];
 const pathways=[{title:"Create",copy:"Content and design that tell your story.",Icon:Images},{title:"Plan",copy:"Clarify goals and build a practical strategy.",Icon:ClipboardList},{title:"Promote",copy:"Campaigns that reach the right audience.",Icon:Megaphone},{title:"Maintain",copy:"Reliable support that keeps your website current.",Icon:Wrench},{title:"Transfer",copy:"Move your domain and website with confidence.",Icon:ArrowRightLeft},{title:"Build online",copy:"Websites, applications, and updates that work.",Icon:Monitor}];
