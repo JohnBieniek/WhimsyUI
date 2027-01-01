@@ -99,14 +99,29 @@ export default function AboutPage() {
             Let’s work together <ArrowRight aria-hidden="true" size={17} />
           </Link>
         </div>
-        <Image
-          className={styles.collage}
-          src={aboutCollage}
-          alt="Whimsy team portraits surrounding a group photo of volunteers at the Jackson County Airport Open House."
-          loading="eager"
-          fetchPriority="high"
-          sizes="(max-width: 1050px) 100vw, 58vw"
-        />
+        <div className={styles.collage} role="img" aria-label="Whimsy team portraits, with Kay's award portrait at the top left, surrounding volunteers at the Jackson County Airport Open House.">
+          <Image
+            src={aboutCollage}
+            alt=""
+            loading="eager"
+            fetchPriority="high"
+            sizes="(max-width: 1050px) 100vw, 58vw"
+          />
+          <svg className={styles.portraitOverlay} viewBox="0 0 1599 800" aria-hidden="true" focusable="false">
+            <defs>
+              <clipPath id="kay-portrait-circle"><circle cx="227" cy="220" r="200" /></clipPath>
+              <mask id="kay-portrait-overlap" maskUnits="userSpaceOnUse" x="26" y="19" width="402" height="402">
+                <rect x="26" y="19" width="402" height="402" fill="white" />
+                <ellipse cx="375" cy="595" rx="200" ry="206" fill="black" />
+              </mask>
+            </defs>
+            {/* Match the original mint bubble and keep the neighboring portrait in front. */}
+            <g clipPath="url(#kay-portrait-circle)" mask="url(#kay-portrait-overlap)">
+              <circle cx="227" cy="220" r="200" fill="#e8f5f2" />
+              <image href="/about/kay-award-portrait.webp" x="-43" y="6" width="540" height="540" />
+            </g>
+          </svg>
+        </div>
       </section>
 
       <section className={styles.story} aria-labelledby="our-story-title">
@@ -126,13 +141,14 @@ export default function AboutPage() {
             organizations and events.
           </p>
           <p>
-            You likely know many of the companies we work with. From Jackson
-            Crossing, to Mens Warehouse, to The Rose Parade we help everyone reach their
-            audience and goals. Our support has helped Fetch Market &amp; Deli,
-            Sisters Smoothies, Serenity Sober Living House, The Welcome Home
-            Organization as well as many others. Big or small, we have the skills
-            and connections to elevate your brand and accelerate your growth.
-            Reach out to talk to us about how we can make your organization shine!
+            You likely know some of the organizations we work with, including Jackson
+            Crossing Mall, La Casita Napoleon, FETCH Market &amp; Deli, Serenity Sober
+            Living House, and many others. We love working with nonprofits and
+            businesses of all sizes, helping each reach their audience, strengthen
+            their brand, and achieve their goals. Whether you&apos;re a growing small
+            business, an established organization, or a nonprofit making a difference
+            in our community, we bring the creativity, skills, and connections to
+            help you shine. Reach out and let&apos;s talk about what&apos;s possible!
           </p>
           <a className={styles.textLink} href="https://www.linkedin.com/in/kay-pickett">
             Get to know Kay on LinkedIn <ArrowRight aria-hidden="true" size={16} />

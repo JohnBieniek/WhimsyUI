@@ -18,6 +18,13 @@ const older: NewsArticle = { ...article, id: "older", title: "Older article titl
 const finishSlide = () => document.querySelectorAll('[aria-label="Article photos and video"] [aria-hidden="false"]').forEach(element => { fireEvent.animationEnd(element); fireEvent(element, new Event("webkitAnimationEnd", { bubbles: true })); });
 const tick = (milliseconds: number) => { act(() => vi.advanceTimersByTime(milliseconds)); finishSlide(); };
 const renderNews = (element: React.ReactElement) => { const result = render(element); result.container.querySelectorAll("img").forEach(image => fireEvent.load(image)); return result; };
+const selectArticle = (title: string) => {
+  while (!screen.queryByRole("heading", { name: title })) {
+    const previousArticle = screen.getByRole("button", { name: "Previous article" });
+    expect(previousArticle).toBeEnabled();
+    fireEvent.click(previousArticle);
+  }
+};
 
 afterEach(() => { cleanup(); vi.useRealTimers(); });
 
@@ -52,9 +59,7 @@ describe("Latest news", () => {
   it("waits for a muted autoplay video to end before advancing and gives photos eight seconds", () => {
     vi.useFakeTimers();
     renderNews(<LatestNews />);
-    fireEvent.click(screen.getByRole("button", { name: "Previous article" }));
-    fireEvent.click(screen.getByRole("button", { name: "Previous article" }));
-    fireEvent.click(screen.getByRole("button", { name: "Previous article" }));
+    selectArticle("Whimsy Takes the Mic at Wake Up Jackson");
     document.querySelectorAll("img").forEach(image => fireEvent.load(image));
     const video = screen.getByLabelText("Speaking at Wake Up Jackson") as HTMLVideoElement;
     expect(video.autoplay).toBe(true);
@@ -96,9 +101,7 @@ describe("Latest news", () => {
 
   it("does not advance a manually selected video when it ends", () => {
     renderNews(<LatestNews />);
-    fireEvent.click(screen.getByRole("button", { name: "Previous article" }));
-    fireEvent.click(screen.getByRole("button", { name: "Previous article" }));
-    fireEvent.click(screen.getByRole("button", { name: "Previous article" }));
+    selectArticle("Whimsy Takes the Mic at Wake Up Jackson");
     fireEvent.click(screen.getByRole("button", { name: "Next image or video" }));
     finishSlide();
     fireEvent.click(screen.getByRole("button", { name: "Previous image or video" }));

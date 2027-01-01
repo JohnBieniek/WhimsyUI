@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import styles from "./latest-news.module.css";
@@ -10,6 +11,21 @@ export type NewsArticle = { id: string; title: string; date: string; dateLabel: 
 
 // Keep articles newest first. Add media in its intended playback order.
 const articles: NewsArticle[] = [{
+  id: "fetch-holiday-wind-down",
+  title: "Winding Down for the Holidays with Fetch",
+  date: "2027-01-01",
+  dateLabel: "January 1, 2027",
+  body: <>
+    <p>As Fetch winds down for the holidays, we&apos;re sharing a little more of what makes this neighborhood spot special: market finds to pick up, fresh favorites from the deli, and plenty of holiday cheer.</p>
+    <p>Our latest Fetch promos bring it all together, from pantry treats and ready-to-enjoy meals to a cozy coffee bar, cookie decorating, and festive lights. Take a look around and enjoy a few warm moments from the season.</p>
+    <p><Link href="/work/fetch-market-launch#latest-from-fetch">See the latest from Fetch</Link></p>
+  </>,
+  media: [
+    { kind: "image", src: "/work/fetch/promos/holiday-coffee-bar.jpg", alt: "Fetch's coffee bar decorated for the holidays", fit: "contain" },
+    { kind: "image", src: "/work/fetch/promos/holiday-cookie-decorating.jpg", alt: "Holiday cookie decorating at Fetch", fit: "contain" },
+    { kind: "image", src: "/work/fetch/promos/holiday-lights.jpg", alt: "Festive holiday lights at Fetch", fit: "contain" },
+  ],
+}, {
   id: "impact-awards-2026",
   title: "Kay Pickett named Young Professional of the Year",
   date: "2026-12-03",

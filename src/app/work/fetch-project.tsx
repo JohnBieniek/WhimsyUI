@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ArchiveStory } from "./archive-stories";
 import dimensions from "./archive-images.json";
+import { fetchPromoGroups } from "./fetch-promos";
 import { MobileHeadingText, ProjectCallToAction, ProjectHeader } from "./project-framing";
 import styles from "./fetch-project.module.css";
 
@@ -54,6 +55,32 @@ export default function FetchProject({ story, title }: { story: ArchiveStory; ti
     <Link className="back-link" href="/work">← All work</Link>
     <ProjectHeader title={title} description={story.summary} mobileTitleLines={["Fetch Market", "Launch"]} mobileTitleSize="min(64px, 10.5cqw)" />
 
+    <section id="latest-from-fetch" className={styles.latest} aria-labelledby="fetch-latest-title">
+      <header className={styles.sectionHeader}>
+        <p className={styles.kicker}>Fresh from the neighborhood</p>
+        <h2 id="fetch-latest-title">The latest from Fetch</h2>
+        <p>New market finds, fresh food, and seasonal moments. Take a look at the newest photographs from Fetch Market &amp; Deli.</p>
+        <nav className={styles.promoNav} aria-label="Latest Fetch categories">
+          {fetchPromoGroups.map(group => <a key={group.id} href={`#${group.id}`}>{group.title}</a>)}
+        </nav>
+      </header>
+      {fetchPromoGroups.map(group => <section key={group.id} id={group.id} className={styles.promoCategory} aria-labelledby={`${group.id}-title`}>
+        <header className={styles.promoHeader}>
+          <h3 id={`${group.id}-title`}>{group.title}</h3>
+          <p>{group.description}</p>
+        </header>
+        <div className={styles.promoGrid}>
+          {group.photos.map(item => <figure key={item.src} className={styles.promoPhoto}>
+            <a href={item.src} target="_blank" rel="noopener noreferrer" aria-label={`View full photograph: ${item.caption} (opens in a new tab)`}>
+              <Image src={item.src} alt={item.caption} width={item.width} height={item.height} sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1000px) 50vw, 33vw" />
+              <span className={styles.promoExpand} aria-hidden="true">View photo ↗</span>
+            </a>
+            <figcaption>{item.caption}</figcaption>
+          </figure>)}
+        </div>
+      </section>)}
+    </section>
+
     <section className={styles.opening} aria-labelledby="fetch-project-title">
       <div className={styles.openingCopy}>
         <p className={styles.kicker}>The project</p>
@@ -62,7 +89,7 @@ export default function FetchProject({ story, title }: { story: ArchiveStory; ti
         <ul className={styles.services}>{story.services.map(service => <li key={service}>{service}</li>)}</ul>
         <p><a className="button" href="https://www.facebook.com/profile.php?id=61582852973420" target="_blank" rel="noopener noreferrer" aria-label="Visit Fetch on Facebook (opens in a new tab)">Visit Fetch on Facebook ↗</a></p>
       </div>
-      <FetchPhoto item={photos.sandwiches} preload />
+      <FetchPhoto item={photos.sandwiches} />
     </section>
 
     <section className={styles.place} aria-labelledby="fetch-place-title">

@@ -12,5 +12,7 @@ The About page describes Whimsy's people, services, local relationships, and vol
   - June 18, 2026, 2:56 PM EDT: names Whimsy owner Kay Pickett and documents her fiber art in an Art 634 exhibit.
   - Other Serenity captions document consulting and training on fundraising, advertising, branding, community presence, and partnerships.
 - The user-supplied `collage/about collage.png` and `public/Airport voltuneering/` photos show participation at the Jackson County Airport Open House. The page avoids assigning dates or individual duties beyond what the photos establish.
+- The owner supplied the current client paragraph naming Jackson Crossing Mall, La Casita Napoleon, FETCH Market & Deli, and Serenity Sober Living House. Its wording is preserved as provided.
+- The owner supplied `kays award winning face =D.jpg` for Kay's top-left portrait. The background-removed portrait is served from `public/about/kay-award-portrait.webp`; the page matches the original bubble's mint color and preserves the rest of the collage.
 
 The team section describes the responsibilities involved in Whimsy's existing services. Individual staff names, titles, and biographies beyond Kay are not assigned without confirmation.
