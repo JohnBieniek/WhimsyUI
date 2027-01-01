@@ -6,7 +6,7 @@ export const mobileHeadingSizes: Record<string, string> = {
   "Promote the grand opening.": "min(32px, 5.79cqw)",
   "Keep the invitation open.": "min(32px, 6.44cqw)",
   "Better lives for animals.|Companionship for people.": "min(36px, 6.07cqw)",
-  "Fetch Market|Launch": "min(64px, 12.21cqw)",
+  "Fetch Markets|ongoing campaign": "min(64px, 8.7cqw)",
   "Finish with something|worth remembering.": "min(36px, 7.32cqw)",
   "A historic spot,|with something new on the way.": "min(32px, 5.2cqw)",
   "Heavenly Bakes & Cakes|Advertising": "min(64px, 6.47cqw)",

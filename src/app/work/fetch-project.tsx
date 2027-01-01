@@ -65,7 +65,7 @@ function promoWidths(items: FetchPromo[], rowCounts: number[], gap: number) {
 export default function FetchProject({ story, title }: { story: ArchiveStory; title: string }) {
   return <main data-project="fetch-market-launch" className={`case-page shell ${styles.page}`}>
     <Link className="back-link" href="/work">← All work</Link>
-    <ProjectHeader title={title} description={story.summary} mobileTitleLines={["Fetch Market", "Launch"]} mobileTitleSize="min(64px, 10.5cqw)" />
+    <ProjectHeader title={title} description={story.summary} mobileTitleLines={["Fetch Markets", "ongoing campaign"]} mobileTitleSize="min(64px, 8.7cqw)" />
 
     <section id="latest-from-fetch" className={styles.latest} aria-labelledby="fetch-latest-title">
       <header className={styles.sectionHeader}>
