@@ -69,8 +69,7 @@ export default function FetchProject({ story, title }: { story: ArchiveStory; ti
 
     <section id="latest-from-fetch" className={styles.latest} aria-labelledby="fetch-latest-title">
       <header className={styles.sectionHeader}>
-        <p className={styles.kicker}>Fresh from the neighborhood</p>
-        <h2 id="fetch-latest-title">The latest from Fetch</h2>
+        <h2 id="fetch-latest-title">The latest from Fetch Market &amp; Deli</h2>
         <p>Step inside Fetch Market &amp; Deli in downtown Brooklyn, where fresh lunches, stocked shelves, and small seasonal details all have a place in the story. This latest collection starts with the deli, takes a look through the market, and finishes with the treats and decorations that give the shop its holiday feel.</p>
         <p>Colorful salads and stacked sandwiches sit alongside pantry finds, cold drinks, and a coffee bar dressed for the season. Together, these photographs offer a closer look at what you can pick up, bring to the table, or enjoy during a visit, and at the welcoming details around it.</p>
       </header>
