@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import type { ArchiveStory } from "./archive-stories";
 import dimensions from "./archive-images.json";
-import { fetchPromoGroups } from "./fetch-promos";
+import { fetchPromoGroups, type FetchPromo } from "./fetch-promos";
 import { MobileHeadingText, ProjectCallToAction, ProjectHeader } from "./project-framing";
 import styles from "./fetch-project.module.css";
 
@@ -50,6 +51,17 @@ function FetchPhoto({ item, preload = false, className = "" }: { item: Photo; pr
   </figure>;
 }
 
+// Proportional widths keep the full images at the same height within each row.
+function promoWidths(items: FetchPromo[], rowCounts: number[], gap: number) {
+  let start = 0;
+  return rowCounts.flatMap(count => {
+    const row = items.slice(start, start + count);
+    start += count;
+    const totalRatio = row.reduce((total, item) => total + item.width / item.height, 0);
+    return row.map(item => `calc((100% - ${(count - 1) * gap}px) * ${item.width / item.height / totalRatio})`);
+  });
+}
+
 export default function FetchProject({ story, title }: { story: ArchiveStory; title: string }) {
   return <main data-project="fetch-market-launch" className={`case-page shell ${styles.page}`}>
     <Link className="back-link" href="/work">← All work</Link>
@@ -59,31 +71,40 @@ export default function FetchProject({ story, title }: { story: ArchiveStory; ti
       <header className={styles.sectionHeader}>
         <p className={styles.kicker}>Fresh from the neighborhood</p>
         <h2 id="fetch-latest-title">The latest from Fetch</h2>
-        <p>New market finds, fresh food, and seasonal moments. Take a look at the newest photographs from Fetch Market &amp; Deli.</p>
-        <nav className={styles.promoNav} aria-label="Latest Fetch categories">
-          {fetchPromoGroups.map(group => <a key={group.id} href={`#${group.id}`}>{group.title}</a>)}
-        </nav>
+        <p>Step inside Fetch Market &amp; Deli in downtown Brooklyn, where fresh lunches, stocked shelves, and small seasonal details all have a place in the story. This latest collection starts with the deli, takes a look through the market, and finishes with the treats and decorations that give the shop its holiday feel.</p>
+        <p>Colorful salads and stacked sandwiches sit alongside pantry finds, cold drinks, and a coffee bar dressed for the season. Together, these photographs offer a closer look at what you can pick up, bring to the table, or enjoy during a visit, and at the welcoming details around it.</p>
       </header>
-      {fetchPromoGroups.map(group => <section key={group.id} id={group.id} className={styles.promoCategory} aria-labelledby={`${group.id}-title`}>
+      {fetchPromoGroups.map(group => {
+        const desktopWidths = promoWidths(group.photos, group.desktopRows, 24);
+        const tabletWidths = promoWidths(group.photos, group.tabletRows, 20);
+        return <section key={group.id} id={group.id} className={styles.promoCategory} aria-labelledby={`${group.id}-title`}>
         <header className={styles.promoHeader}>
           <h3 id={`${group.id}-title`}>{group.title}</h3>
           <p>{group.description}</p>
         </header>
         <div className={styles.promoGrid}>
-          {group.photos.map(item => <figure key={item.src} className={styles.promoPhoto}>
-            <a href={item.src} target="_blank" rel="noopener noreferrer" aria-label={`View full photograph: ${item.caption} (opens in a new tab)`}>
-              <Image src={item.src} alt={item.caption} width={item.width} height={item.height} sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1000px) 50vw, 33vw" />
-              <span className={styles.promoExpand} aria-hidden="true">View photo ↗</span>
-            </a>
+          {group.photos.map((item, index) => <figure key={item.src} className={styles.promoPhoto} style={{
+            "--photo-width": desktopWidths[index],
+            "--tablet-photo-width": tabletWidths[index],
+            "--photo-ratio": item.width / item.height,
+          } as CSSProperties}>
+            <Image src={item.src} alt={item.caption} width={item.width} height={item.height} sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1100px) 50vw, 33vw" />
             <figcaption>{item.caption}</figcaption>
           </figure>)}
         </div>
-      </section>)}
+      </section>;
+      })}
+    </section>
+
+    <section className={styles.storyBridge} aria-labelledby="fetch-story-bridge-title">
+      <p className={styles.kicker}>Behind the latest</p>
+      <h2 id="fetch-story-bridge-title">Back to where it began.</h2>
+      <p>The shelves, dishes, and seasonal details above are the latest chapter. Our work with Fetch began before the doors opened, helping introduce a new downtown Brooklyn destination through consulting, launch messaging, and photography. Here is how that first chapter came together.</p>
     </section>
 
     <section className={styles.opening} aria-labelledby="fetch-project-title">
       <div className={styles.openingCopy}>
-        <p className={styles.kicker}>The project</p>
+        <p className={styles.kicker}>The initial campaign</p>
         <h2 id="fetch-project-title">{Array.isArray(story.heading) ? story.heading.join(" ") : story.heading}</h2>
         {story.introduction.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         <ul className={styles.services}>{story.services.map(service => <li key={service}>{service}</li>)}</ul>

@@ -21,9 +21,9 @@ const articles: NewsArticle[] = [{
     <p><Link href="/work/fetch-market-launch#latest-from-fetch">See the latest from Fetch</Link></p>
   </>,
   media: [
-    { kind: "image", src: "/work/fetch/promos/holiday-coffee-bar.jpg", alt: "Fetch's coffee bar decorated for the holidays", fit: "contain" },
-    { kind: "image", src: "/work/fetch/promos/holiday-cookie-decorating.jpg", alt: "Holiday cookie decorating at Fetch", fit: "contain" },
-    { kind: "image", src: "/work/fetch/promos/holiday-lights.jpg", alt: "Festive holiday lights at Fetch", fit: "contain" },
+    { kind: "image", src: "/work/fetch/promos/autumn-comfort-food.jpg", alt: "A takeaway bowl topped with shredded cheese beside an autumn pumpkin at Fetch", fit: "contain" },
+    { kind: "image", src: "/work/fetch/promos/holiday-cookie-decorating.jpg", alt: "Gingerbread cookies with colorful candies and red, white, and green sprinkles at Fetch", fit: "contain" },
+    { kind: "image", src: "/work/fetch/promos/holiday-breakfast-sandwich.jpg", alt: "An egg breakfast sandwich with Fetch's holiday wreath and coffee bar behind it", fit: "contain" },
   ],
 }, {
   id: "impact-awards-2026",
